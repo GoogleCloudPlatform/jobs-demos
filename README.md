@@ -11,7 +11,6 @@ This repository contains a collection of samples for Jobs for various use cases.
 |          Sample                          |                     Description                                 |
 | ---------------------------------------- | --------------------------------------------------------------- | 
 | [Screenshot](./screenshot/)              | Create a Cloud Run job to take screenshots of web pages.        | 
-| [User Journey Replayer](./user-journeys/)| Replay recorded user journeys of your website on Cloud Run jobs.| 
 | [Parallel Processing](./parallel-processing/) | Use the Task Index and Task Count environment variables to allow parallel processing in Cloud Run Jobs. |
 
 ## Contributing changes
