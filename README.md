@@ -1,5 +1,7 @@
 # Cloud Run Jobs demos
 
+> **Deprecated:** This repository is no longer actively maintained and is scheduled for archival. For current Cloud Run Jobs samples, see [GoogleCloudPlatform/cloud-run-samples](https://github.com/GoogleCloudPlatform/cloud-run-samples).
+
 [Cloud Run Jobs](https://cloud.google.com/run/docs/) allows you to run a container to completion without a server.
 
 This repository contains a collection of samples for Jobs for various use cases.
@@ -10,7 +12,6 @@ This repository contains a collection of samples for Jobs for various use cases.
 | ---------------------------------------- | --------------------------------------------------------------- | 
 | [Screenshot](./screenshot/)              | Create a Cloud Run job to take screenshots of web pages.        | 
 | [User Journey Replayer](./user-journeys/)| Replay recorded user journeys of your website on Cloud Run jobs.| 
-| [Invoice Processing](./invoice-processing-pipeline/)| Process invoices nightly from a GCS bucket.| 
 | [Parallel Processing](./parallel-processing/) | Use the Task Index and Task Count environment variables to allow parallel processing in Cloud Run Jobs. |
 
 ## Contributing changes
