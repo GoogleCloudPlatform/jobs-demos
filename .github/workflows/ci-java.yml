@@ -1,0 +1,42 @@
+name: CI Java
+
+on:
+  pull_request:
+    paths:
+      - "**/java/**"
+      - ".github/workflows/ci-java.yml"
+  push:
+    branches: [main]
+    paths:
+      - "**/java/**"
+      - ".github/workflows/ci-java.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  test-java:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: "temurin"
+          java-version: "25"
+          cache: "maven"
+
+      - name: Test Java samples
+        run: |
+          set -euo pipefail
+          found=0
+          while IFS= read -r -d '' pom; do
+            dir="$(dirname "$pom")"
+            found=1
+            echo "::group::Testing $dir"
+            (cd "$dir" && mvn --batch-mode test)
+            echo "::endgroup::"
+          done < <(find . -path "*/java/*/pom.xml" -not -path "./.git/*" -print0)
+          if [ "$found" -eq 0 ]; then
+            echo "No Java samples found under <scope>/java/<feature_area>/ yet."
+          fi

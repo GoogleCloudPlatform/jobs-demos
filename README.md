@@ -22,10 +22,11 @@ All new samples and fixtures follow least-privilege defaults:
 
 ## Samples
 
-| Sample | Description |
-| --- | --- |
-| [Screenshot](./screenshot/) | Create a Cloud Run job to take screenshots of web pages. |
-| [Parallel Processing](./parallel-processing/) | Use `CLOUD_RUN_TASK_INDEX` and `CLOUD_RUN_TASK_COUNT` to process a Cloud Storage file in parallel. |
+| Sample | Languages | Description |
+| --- | --- | --- |
+| Parallel Processing (`gcs_batch`) | [Python](./parallel_processing/python/gcs_batch/), [Go](./parallel_processing/go/gcs_batch/), [Node.js](./parallel_processing/nodejs/gcs_batch/), [Java](./parallel_processing/java/gcs_batch/) | Shard and process a private Cloud Storage file across parallel Cloud Run job tasks (with optional custom `STORAGE_API_ENDPOINT` support). |
+| [Screenshot](./screenshot/) | Node.js | Create a Cloud Run job to take screenshots of web pages. |
+| [Parallel Processing](./parallel-processing/) | Python | Use `CLOUD_RUN_TASK_INDEX` and `CLOUD_RUN_TASK_COUNT` to process a Cloud Storage file in parallel. |
 
 ## Contributing changes
 
