@@ -14,6 +14,7 @@
  * limitations under the License.
  */
 
+// [START cloudrun_jobs_parallel_processing_gcs_batch]
 package com.example.run;
 
 import com.google.cloud.storage.BlobId;
@@ -140,3 +141,4 @@ public final class GcsBatchJob {
     }
   }
 }
+// [END cloudrun_jobs_parallel_processing_gcs_batch]

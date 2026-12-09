@@ -14,6 +14,7 @@
 
 """Cloud Run job worker that shards and processes a Cloud Storage text file."""
 
+# [START cloudrun_jobs_parallel_processing_gcs_batch]
 from __future__ import annotations
 
 import hashlib
@@ -112,3 +113,4 @@ def main() -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
+# [END cloudrun_jobs_parallel_processing_gcs_batch]

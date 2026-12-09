@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+// [START cloudrun_jobs_parallel_processing_gcs_batch]
 // Command gcs_batch shards and processes a Cloud Storage text file across
 // parallel Cloud Run job tasks.
 package main
@@ -176,3 +177,4 @@ func main() {
 		os.Exit(1)
 	}
 }
+// [END cloudrun_jobs_parallel_processing_gcs_batch]

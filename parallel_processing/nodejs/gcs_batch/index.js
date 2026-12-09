@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+// [START cloudrun_jobs_parallel_processing_gcs_batch]
 import {createHash} from 'node:crypto';
 import {pathToFileURL} from 'node:url';
 import {Storage} from '@google-cloud/storage';
@@ -121,3 +122,4 @@ if (
       process.exitCode = 1;
     });
 }
+// [END cloudrun_jobs_parallel_processing_gcs_batch]

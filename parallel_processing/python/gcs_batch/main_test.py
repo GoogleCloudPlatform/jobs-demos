@@ -20,9 +20,8 @@ import hashlib
 import json
 from unittest import mock
 
-import pytest
-
 import main
+import pytest
 
 
 def test_compute_shard_partitions_lines_evenly() -> None:

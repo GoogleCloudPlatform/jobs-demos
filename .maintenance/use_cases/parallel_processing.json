@@ -16,18 +16,22 @@
       "fixture": ".maintenance/fixtures/parallel_processing/gcs_batch/main.tf",
       "samples": {
         "python": {
+          "region_tag": "cloudrun_jobs_parallel_processing_gcs_batch",
           "path": "parallel_processing/python/gcs_batch/main.py",
           "test": "parallel_processing/python/gcs_batch/main_test.py"
         },
         "go": {
+          "region_tag": "cloudrun_jobs_parallel_processing_gcs_batch",
           "path": "parallel_processing/go/gcs_batch/main.go",
           "test": "parallel_processing/go/gcs_batch/main_test.go"
         },
         "nodejs": {
+          "region_tag": "cloudrun_jobs_parallel_processing_gcs_batch",
           "path": "parallel_processing/nodejs/gcs_batch/index.js",
           "test": "parallel_processing/nodejs/gcs_batch/index.test.js"
         },
         "java": {
+          "region_tag": "cloudrun_jobs_parallel_processing_gcs_batch",
           "path": "parallel_processing/java/gcs_batch/src/main/java/com/example/run/GcsBatchJob.java",
           "test": "parallel_processing/java/gcs_batch/src/test/java/com/example/run/GcsBatchJobTest.java"
         }
