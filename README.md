@@ -1,29 +1,38 @@
 # Cloud Run Jobs demos
 
-> **Deprecated:** This repository is no longer actively maintained and is scheduled for archival. For current Cloud Run Jobs samples, see [GoogleCloudPlatform/cloud-run-samples](https://github.com/GoogleCloudPlatform/cloud-run-samples).
+[Cloud Run jobs](https://cloud.google.com/run/docs/create-jobs) run containerized batch workloads to completion without managing servers.
 
-[Cloud Run Jobs](https://cloud.google.com/run/docs/) allows you to run a container to completion without a server.
+This repository provides runnable, multi-product Cloud Run jobs samples organized by use case, language, and feature area.
 
-This repository contains a collection of samples for Jobs for various use cases.
+## Repository structure
+
+New samples follow a consistent `<scope>/<language>/<feature_area>/` hierarchy across Python, Go, Node.js, and Java, paired with shared maintenance metadata:
+
+- `<scope>/<language>/<feature_area>/`: Self-contained Cloud Run job samples (built with Google Cloud Buildpacks unless OS-level dependencies require a custom `Dockerfile`).
+- `.maintenance/use_cases/`: JSON manifest index (`index.json` and per-scope manifests) mapping each use case to its language samples and prerequisite fixture.
+- `.maintenance/fixtures/`: Shared Terraform fixtures that provision prerequisite Google Cloud resources for end-to-end validation.
+
+## Security defaults
+
+All new samples and fixtures follow least-privilege defaults:
+
+- Cloud Storage buckets enforce `uniform_bucket_level_access = true` and `public_access_prevention = "enforced"` (`--uniform-bucket-level-access --public-access-prevention`).
+- Jobs run under dedicated, user-managed service accounts with resource-scoped IAM roles rather than the default Compute Engine service account or project-wide admin roles.
+- Container builds target Artifact Registry (`pkg.dev`) via Cloud Buildpacks (`gcloud run jobs deploy --source=.`).
 
 ## Samples
 
-|          Sample                          |                     Description                                 |
-| ---------------------------------------- | --------------------------------------------------------------- | 
-| [Screenshot](./screenshot/)              | Create a Cloud Run job to take screenshots of web pages.        | 
-| [Parallel Processing](./parallel-processing/) | Use the Task Index and Task Count environment variables to allow parallel processing in Cloud Run Jobs. |
+| Sample | Description |
+| --- | --- |
+| [Screenshot](./screenshot/) | Create a Cloud Run job to take screenshots of web pages. |
+| [Parallel Processing](./parallel-processing/) | Use `CLOUD_RUN_TASK_INDEX` and `CLOUD_RUN_TASK_COUNT` to process a Cloud Storage file in parallel. |
 
 ## Contributing changes
 
-Bug fixes are welcome, either as pull
-requests or as GitHub issues.
-
-See [CONTRIBUTING.md](CONTRIBUTING.md) for details on how to contribute.
+Bug fixes and sample improvements are welcome via pull requests or GitHub issues. See [CONTRIBUTING.md](CONTRIBUTING.md) for details.
 
 ## Licensing
 
-Code in this repository is licensed under the Apache 2.0. See [LICENSE](LICENSE).
-
--------
+Code in this repository is licensed under Apache 2.0. See [LICENSE](LICENSE).
 
 This is not an official Google product.

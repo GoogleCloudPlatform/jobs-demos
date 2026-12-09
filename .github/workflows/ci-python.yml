@@ -1,0 +1,45 @@
+name: CI Python
+
+on:
+  pull_request:
+    paths:
+      - "**/python/**"
+      - ".github/workflows/ci-python.yml"
+  push:
+    branches: [main]
+    paths:
+      - "**/python/**"
+      - ".github/workflows/ci-python.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  test-python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.14"
+
+      - name: Lint and test Python samples
+        run: |
+          set -euo pipefail
+          python -m pip install --upgrade pip ruff pytest
+          found=0
+          while IFS= read -r -d '' req; do
+            dir="$(dirname "$req")"
+            found=1
+            echo "::group::Testing $dir"
+            ruff check "$dir"
+            python -m venv "$dir/.venv"
+            "$dir/.venv/bin/pip" install --quiet -r "$req" pytest
+            "$dir/.venv/bin/pytest" -q "$dir"
+            rm -rf "$dir/.venv"
+            echo "::endgroup::"
+          done < <(find . -path "*/python/*/requirements.txt" -not -path "./.git/*" -print0)
+          if [ "$found" -eq 0 ]; then
+            echo "No Python samples found under <scope>/python/<feature_area>/ yet."
+          fi

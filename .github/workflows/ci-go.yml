@@ -1,0 +1,40 @@
+name: CI Go
+
+on:
+  pull_request:
+    paths:
+      - "**/go/**"
+      - ".github/workflows/ci-go.yml"
+  push:
+    branches: [main]
+    paths:
+      - "**/go/**"
+      - ".github/workflows/ci-go.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  test-go:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: "1.26"
+
+      - name: Vet and test Go samples
+        run: |
+          set -euo pipefail
+          found=0
+          while IFS= read -r -d '' gomod; do
+            dir="$(dirname "$gomod")"
+            found=1
+            echo "::group::Testing $dir"
+            (cd "$dir" && go vet ./... && go test -race -v ./...)
+            echo "::endgroup::"
+          done < <(find . -path "*/go/*/go.mod" -not -path "./.git/*" -print0)
+          if [ "$found" -eq 0 ]; then
+            echo "No Go samples found under <scope>/go/<feature_area>/ yet."
+          fi

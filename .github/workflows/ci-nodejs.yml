@@ -1,0 +1,40 @@
+name: CI Node.js
+
+on:
+  pull_request:
+    paths:
+      - "**/nodejs/**"
+      - ".github/workflows/ci-nodejs.yml"
+  push:
+    branches: [main]
+    paths:
+      - "**/nodejs/**"
+      - ".github/workflows/ci-nodejs.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  test-nodejs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "26"
+
+      - name: Test Node.js samples
+        run: |
+          set -euo pipefail
+          found=0
+          while IFS= read -r -d '' pkg; do
+            dir="$(dirname "$pkg")"
+            found=1
+            echo "::group::Testing $dir"
+            (cd "$dir" && npm install --no-audit --no-fund && npm test)
+            echo "::endgroup::"
+          done < <(find . -path "*/nodejs/*/package.json" -not -path "*/node_modules/*" -not -path "./.git/*" -print0)
+          if [ "$found" -eq 0 ]; then
+            echo "No Node.js samples found under <scope>/nodejs/<feature_area>/ yet."
+          fi

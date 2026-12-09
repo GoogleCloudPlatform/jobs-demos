@@ -1,1 +1,19 @@
+# Node.js
 **/node_modules/**
+
+# Python
+**/__pycache__/**
+**/*.py[cod]
+**/.venv/**
+**/.pytest_cache/**
+**/.ruff_cache/**
+
+# Java / Maven
+**/target/**
+
+# Terraform
+**/.terraform/**
+**/*.tfstate
+**/*.tfstate.*
+**/*.tfvars
+!**/terraform.tfvars.example
