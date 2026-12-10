@@ -54,7 +54,7 @@ final class GcsBatchJobTest {
   }
 
   @Test
-  void executeReturnsErrorWhenInputBucketMissing() {
-    assertEquals(1, GcsBatchJob.execute(Map.of()));
+  void executeThrowsWhenInputBucketMissing() {
+    assertThrows(IllegalArgumentException.class, () -> GcsBatchJob.execute(Map.of()));
   }
 }

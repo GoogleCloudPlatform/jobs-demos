@@ -22,6 +22,7 @@ from unittest import mock
 
 import main
 import pytest
+from google.api_core import exceptions
 
 
 def test_compute_shard_partitions_lines_evenly() -> None:
@@ -50,7 +51,9 @@ def test_process_lines_computes_sha256_digest() -> None:
     assert digest == hashlib.sha256(b"record-02").hexdigest()
 
 
-def test_run_task_downloads_shards_and_uploads_json() -> None:
+def test_run_task_downloads_shards_and_uploads_json(
+    capsys: pytest.CaptureFixture[str],
+) -> None:
     input_blob = mock.MagicMock()
     input_blob.download_as_text.return_value = "alpha\nbeta\ngamma\ndelta\n"
     output_blob = mock.MagicMock()
@@ -62,13 +65,36 @@ def test_run_task_downloads_shards_and_uploads_json() -> None:
     client = mock.MagicMock()
     client.bucket.return_value = bucket
 
-    result = main.run_task(client, "example-bucket", "input.txt", "results/", 1, 2)
+    main.run_task(client, "example-bucket", "input.txt", "results/", 1, 2)
 
-    assert result["lines_processed"] == 2
-    assert result["last_digest"] == hashlib.sha256(b"delta").hexdigest()
     output_blob.upload_from_string.assert_called_once()
     uploaded = json.loads(output_blob.upload_from_string.call_args.args[0])
-    assert uploaded == result
+    assert uploaded == {
+        "task_index": 1,
+        "task_count": 2,
+        "lines_processed": 2,
+        "last_digest": hashlib.sha256(b"delta").hexdigest(),
+    }
+    assert "processed 2 line(s)" in capsys.readouterr().out
+
+
+def test_run_task_logs_and_reraises_not_found(
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    input_blob = mock.MagicMock()
+    input_blob.download_as_text.side_effect = exceptions.NotFound("missing")
+    bucket = mock.MagicMock()
+    bucket.blob.return_value = input_blob
+    client = mock.MagicMock()
+    client.bucket.return_value = bucket
+
+    with pytest.raises(exceptions.NotFound):
+        main.run_task(client, "example-bucket", "missing.txt", "results/", 0, 1)
+
+    err_output = capsys.readouterr().err
+    assert err_output.startswith("error: ")
+    assert "missing.txt" in err_output
+    assert "example-bucket" in err_output
 
 
 def test_build_storage_client_passes_custom_endpoint() -> None:
@@ -78,9 +104,7 @@ def test_build_storage_client_passes_custom_endpoint() -> None:
         assert opts.api_endpoint == "https://storage.us-central1.rep.googleapis.com"
 
 
-def test_main_requires_input_bucket(
-    monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
-) -> None:
+def test_main_requires_input_bucket(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.delenv("INPUT_BUCKET", raising=False)
-    assert main.main() == 1
-    assert "INPUT_BUCKET" in capsys.readouterr().err
+    with pytest.raises(ValueError, match="INPUT_BUCKET"):
+        main.main()

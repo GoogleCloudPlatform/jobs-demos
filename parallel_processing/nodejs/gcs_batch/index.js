@@ -57,39 +57,52 @@ export async function runTask(
   {inputBucket, inputFile, outputPrefix, taskIndex, taskCount}
 ) {
   const bucket = storage.bucket(inputBucket);
-  const [rawBuffer] = await bucket.file(inputFile).download();
-  const lines = rawBuffer
-    .toString('utf8')
-    .replaceAll('\r\n', '\n')
-    .split('\n')
-    .filter(line => line.length > 0);
-
-  const shard = computeShard(lines, taskIndex, taskCount);
-  const {count, lastDigest} = processLines(shard);
-
-  const result = {
-    task_index: taskIndex,
-    task_count: taskCount,
-    lines_processed: count,
-    last_digest: lastDigest,
-  };
   const outputName = `${outputPrefix}task-${taskIndex}.json`;
-  await bucket
-    .file(outputName)
-    .save(JSON.stringify(result), {contentType: 'application/json'});
 
-  console.log(
-    `Task ${taskIndex}/${taskCount}: processed ${count} line(s) from ` +
-      `gs://${inputBucket}/${inputFile} -> gs://${inputBucket}/${outputName}`
-  );
-  return result;
+  try {
+    const [rawBuffer] = await bucket.file(inputFile).download();
+    const lines = rawBuffer
+      .toString('utf8')
+      .replaceAll('\r\n', '\n')
+      .split('\n')
+      .filter(line => line.length > 0);
+
+    const shard = computeShard(lines, taskIndex, taskCount);
+    const {count, lastDigest} = processLines(shard);
+
+    const result = {
+      task_index: taskIndex,
+      task_count: taskCount,
+      lines_processed: count,
+      last_digest: lastDigest,
+    };
+    await bucket
+      .file(outputName)
+      .save(JSON.stringify(result), {contentType: 'application/json'});
+
+    console.log(
+      `Task ${taskIndex}/${taskCount}: processed ${count} line(s) from ` +
+        `gs://${inputBucket}/${inputFile} -> gs://${inputBucket}/${outputName}`
+    );
+  } catch (err) {
+    if (err.code === 404) {
+      console.error(
+        `error: object '${inputFile}' not found in bucket '${inputBucket}': ${err.message}`
+      );
+    } else {
+      console.error(
+        `error: failed to process 'gs://${inputBucket}/${inputFile}': ${err.message}`
+      );
+    }
+    throw err;
+  }
 }
+// [END cloudrun_jobs_parallel_processing_gcs_batch]
 
 export async function main(env = process.env) {
   const inputBucket = (env.INPUT_BUCKET || '').trim();
   if (!inputBucket) {
-    console.error('error: INPUT_BUCKET environment variable is required');
-    return 1;
+    throw new Error('INPUT_BUCKET environment variable is required');
   }
 
   const inputFile = env.INPUT_FILE || 'input_file.txt';
@@ -106,20 +119,16 @@ export async function main(env = process.env) {
     taskIndex,
     taskCount,
   });
-  return 0;
 }
 
 if (
   process.argv[1] &&
   import.meta.url === pathToFileURL(process.argv[1]).href
 ) {
-  main()
-    .then(code => {
-      process.exitCode = code;
-    })
-    .catch(err => {
+  main().catch(err => {
+    if (!err.code) {
       console.error(`error: ${err.message}`);
-      process.exitCode = 1;
-    });
+    }
+    process.exitCode = 1;
+  });
 }
-// [END cloudrun_jobs_parallel_processing_gcs_batch]

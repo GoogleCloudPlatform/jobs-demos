@@ -19,9 +19,12 @@ import (
 	"context"
 	"crypto/sha256"
 	"encoding/hex"
+	"errors"
 	"slices"
 	"strings"
 	"testing"
+
+	"cloud.google.com/go/storage"
 )
 
 func TestComputeShard(t *testing.T) {
@@ -100,6 +103,16 @@ func TestProcessLines(t *testing.T) {
 	}
 	if gotDigest != wantDigest {
 		t.Errorf("processLines(%v) digest = %q, want %q", lines, gotDigest, wantDigest)
+	}
+}
+
+func TestFormatStorageError(t *testing.T) {
+	err := formatStorageError("example-bucket", "missing.txt", storage.ErrObjectNotExist)
+	if !errors.Is(err, storage.ErrObjectNotExist) {
+		t.Errorf("formatStorageError() = %v, want wrapped storage.ErrObjectNotExist", err)
+	}
+	if !strings.Contains(err.Error(), "missing.txt") || !strings.Contains(err.Error(), "example-bucket") {
+		t.Errorf("formatStorageError() = %q, want bucket and object context", err.Error())
 	}
 }
 

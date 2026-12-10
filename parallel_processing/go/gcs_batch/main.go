@@ -12,11 +12,11 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-// [START cloudrun_jobs_parallel_processing_gcs_batch]
 // Command gcs_batch shards and processes a Cloud Storage text file across
 // parallel Cloud Run job tasks.
 package main
 
+// [START cloudrun_jobs_parallel_processing_gcs_batch]
 import (
 	"context"
 	"crypto/sha256"
@@ -87,6 +87,16 @@ func newStorageClient(ctx context.Context, apiEndpoint string) (*storage.Client,
 	return storage.NewClient(ctx, opts...)
 }
 
+func formatStorageError(bucket, object string, err error) error {
+	if errors.Is(err, storage.ErrObjectNotExist) {
+		return fmt.Errorf("object %q not found in bucket %q: %w", object, bucket, err)
+	}
+	if errors.Is(err, storage.ErrBucketNotExist) {
+		return fmt.Errorf("bucket %q not found: %w", bucket, err)
+	}
+	return fmt.Errorf("access gs://%s/%s: %w", bucket, object, err)
+}
+
 func run(ctx context.Context, env func(string) string, out io.Writer) error {
 	inputBucket := strings.TrimSpace(env("INPUT_BUCKET"))
 	if inputBucket == "" {
@@ -120,7 +130,7 @@ func run(ctx context.Context, env func(string) string, out io.Writer) error {
 	bucket := client.Bucket(inputBucket)
 	reader, err := bucket.Object(inputFile).NewReader(ctx)
 	if err != nil {
-		return fmt.Errorf("open gs://%s/%s: %w", inputBucket, inputFile, err)
+		return formatStorageError(inputBucket, inputFile, err)
 	}
 	rawBytes, readErr := io.ReadAll(reader)
 	closeErr := reader.Close()
@@ -171,10 +181,11 @@ func parseEnvInt(raw string, fallback int) (int, error) {
 	return strconv.Atoi(strings.TrimSpace(raw))
 }
 
+// [END cloudrun_jobs_parallel_processing_gcs_batch]
+
 func main() {
 	if err := run(context.Background(), os.Getenv, os.Stdout); err != nil {
 		fmt.Fprintf(os.Stderr, "error: %v\n", err)
 		os.Exit(1)
 	}
 }
-// [END cloudrun_jobs_parallel_processing_gcs_batch]

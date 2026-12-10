@@ -22,9 +22,10 @@ import json
 import math
 import os
 import sys
-from typing import Any
 
+from google.api_core import exceptions
 from google.api_core.client_options import ClientOptions
+
 from google.cloud import storage
 
 
@@ -69,36 +70,52 @@ def run_task(
     output_prefix: str,
     task_index: int,
     task_count: int,
-) -> dict[str, Any]:
+) -> None:
     """Downloads the input object, processes this task's shard, and writes summary JSON."""
     bucket = client.bucket(input_bucket)
-    raw = bucket.blob(input_file).download_as_text(encoding="utf-8")
-    lines = [line for line in raw.splitlines() if line]
-    shard = compute_shard(lines, task_index, task_count)
-    count, last_digest = process_lines(shard)
-
-    result = {
-        "task_index": task_index,
-        "task_count": task_count,
-        "lines_processed": count,
-        "last_digest": last_digest,
-    }
     output_name = f"{output_prefix}task-{task_index}.json"
-    bucket.blob(output_name).upload_from_string(
-        json.dumps(result), content_type="application/json"
-    )
+
+    try:
+        raw = bucket.blob(input_file).download_as_text(encoding="utf-8")
+        lines = [line for line in raw.splitlines() if line]
+        shard = compute_shard(lines, task_index, task_count)
+        count, last_digest = process_lines(shard)
+
+        result = {
+            "task_index": task_index,
+            "task_count": task_count,
+            "lines_processed": count,
+            "last_digest": last_digest,
+        }
+        bucket.blob(output_name).upload_from_string(
+            json.dumps(result), content_type="application/json"
+        )
+    except exceptions.NotFound as err:
+        print(
+            f"error: object '{input_file}' not found in bucket '{input_bucket}': "
+            f"{err.message}",
+            file=sys.stderr,
+        )
+        raise
+    except exceptions.GoogleAPICallError as err:
+        print(
+            f"error: failed to process 'gs://{input_bucket}/{input_file}': "
+            f"{err.message}",
+            file=sys.stderr,
+        )
+        raise
+
     print(
         f"Task {task_index}/{task_count}: processed {count} line(s) from "
         f"gs://{input_bucket}/{input_file} -> gs://{input_bucket}/{output_name}"
     )
-    return result
+# [END cloudrun_jobs_parallel_processing_gcs_batch]
 
 
-def main() -> int:
+def main() -> None:
     input_bucket = os.environ.get("INPUT_BUCKET", "").strip()
     if not input_bucket:
-        print("error: INPUT_BUCKET environment variable is required", file=sys.stderr)
-        return 1
+        raise ValueError("INPUT_BUCKET environment variable is required")
 
     input_file = os.environ.get("INPUT_FILE", "input_file.txt")
     output_prefix = os.environ.get("OUTPUT_PREFIX", "results/")
@@ -108,9 +125,13 @@ def main() -> int:
 
     client = build_storage_client(api_endpoint)
     run_task(client, input_bucket, input_file, output_prefix, task_index, task_count)
-    return 0
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
-# [END cloudrun_jobs_parallel_processing_gcs_batch]
+    try:
+        main()
+    except ValueError as err:
+        print(f"error: {err}", file=sys.stderr)
+        raise SystemExit(1) from err
+    except exceptions.GoogleAPICallError as err:
+        raise SystemExit(1) from err

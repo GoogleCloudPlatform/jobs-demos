@@ -65,7 +65,7 @@ test('runTask downloads input, shards, and uploads summary JSON', async () => {
     },
   };
 
-  const result = await runTask(fakeStorage, {
+  await runTask(fakeStorage, {
     inputBucket: 'example-bucket',
     inputFile: 'input.txt',
     outputPrefix: 'results/',
@@ -74,8 +74,41 @@ test('runTask downloads input, shards, and uploads summary JSON', async () => {
   });
 
   assert.equal(savedName, 'results/task-1.json');
-  assert.equal(result.lines_processed, 2);
-  assert.deepEqual(JSON.parse(savedPayload), result);
+  assert.deepEqual(JSON.parse(savedPayload), {
+    task_index: 1,
+    task_count: 2,
+    lines_processed: 2,
+    last_digest: createHash('sha256').update('delta', 'utf8').digest('hex'),
+  });
+});
+
+test('runTask rethrows 404 errors for Cloud Run job retry', async () => {
+  const notFound = Object.assign(new Error('No such object'), {code: 404});
+  const fakeStorage = {
+    bucket() {
+      return {
+        file() {
+          return {
+            async download() {
+              throw notFound;
+            },
+          };
+        },
+      };
+    },
+  };
+
+  await assert.rejects(
+    () =>
+      runTask(fakeStorage, {
+        inputBucket: 'example-bucket',
+        inputFile: 'missing.txt',
+        outputPrefix: 'results/',
+        taskIndex: 0,
+        taskCount: 1,
+      }),
+    err => err.code === 404
+  );
 });
 
 test('buildStorageClient configures custom endpoint', () => {
@@ -88,7 +121,6 @@ test('buildStorageClient configures custom endpoint', () => {
   );
 });
 
-test('main returns exit code 1 when INPUT_BUCKET is missing', async () => {
-  const code = await main({});
-  assert.equal(code, 1);
+test('main rejects when INPUT_BUCKET is missing', async () => {
+  await assert.rejects(() => main({}), /INPUT_BUCKET/);
 });

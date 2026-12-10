@@ -20,6 +20,7 @@ package com.example.run;
 import com.google.cloud.storage.BlobId;
 import com.google.cloud.storage.BlobInfo;
 import com.google.cloud.storage.Storage;
+import com.google.cloud.storage.StorageException;
 import com.google.cloud.storage.StorageOptions;
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
@@ -85,43 +86,56 @@ public final class GcsBatchJob {
     return builder.build().getService();
   }
 
-  public static TaskSummary runTask(
+  public static void runTask(
       Storage storage,
       String inputBucket,
       String inputFile,
       String outputPrefix,
       int taskIndex,
       int taskCount) {
-    byte[] raw = storage.readAllBytes(inputBucket, inputFile);
-    List<String> lines =
-        new String(raw, StandardCharsets.UTF_8)
-            .replace("\r\n", "\n")
-            .lines()
-            .filter(line -> !line.isEmpty())
-            .toList();
-
-    List<String> shard = computeShard(lines, taskIndex, taskCount);
-    TaskSummary summary = processShard(shard, taskIndex, taskCount);
-
     String outputName = outputPrefix + "task-" + taskIndex + ".json";
-    BlobInfo blobInfo =
-        BlobInfo.newBuilder(BlobId.of(inputBucket, outputName))
-            .setContentType("application/json")
-            .build();
-    storage.create(blobInfo, summary.toJson().getBytes(StandardCharsets.UTF_8));
+    try {
+      byte[] raw = storage.readAllBytes(inputBucket, inputFile);
+      List<String> lines =
+          new String(raw, StandardCharsets.UTF_8)
+              .replace("\r\n", "\n")
+              .lines()
+              .filter(line -> !line.isEmpty())
+              .toList();
 
-    System.out.printf(
-        "Task %d/%d: processed %d line(s) from gs://%s/%s -> gs://%s/%s%n",
-        taskIndex, taskCount, summary.linesProcessed(), inputBucket, inputFile, inputBucket,
-        outputName);
-    return summary;
+      List<String> shard = computeShard(lines, taskIndex, taskCount);
+      TaskSummary summary = processShard(shard, taskIndex, taskCount);
+
+      BlobInfo blobInfo =
+          BlobInfo.newBuilder(BlobId.of(inputBucket, outputName))
+              .setContentType("application/json")
+              .build();
+      storage.create(blobInfo, summary.toJson().getBytes(StandardCharsets.UTF_8));
+
+      System.out.printf(
+          "Task %d/%d: processed %d line(s) from gs://%s/%s -> gs://%s/%s%n",
+          taskIndex, taskCount, summary.linesProcessed(), inputBucket, inputFile, inputBucket,
+          outputName);
+    } catch (StorageException err) {
+      if (err.getCode() == 404) {
+        System.err.printf(
+            "error: object '%s' not found in bucket '%s': %s%n",
+            inputFile, inputBucket, err.getMessage());
+      } else {
+        System.err.printf(
+            "error: failed to process 'gs://%s/%s': %s%n",
+            inputBucket, inputFile, err.getMessage());
+      }
+      throw err;
+    }
   }
+  // [END cloudrun_jobs_parallel_processing_gcs_batch]
 
-  public static int execute(Map<String, String> env) {
+  public static void execute(Map<String, String> env) {
     String inputBucket = env.getOrDefault("INPUT_BUCKET", "").trim();
     if (inputBucket.isEmpty()) {
       System.err.println("error: INPUT_BUCKET environment variable is required");
-      return 1;
+      throw new IllegalArgumentException("INPUT_BUCKET environment variable is required");
     }
     String inputFile = env.getOrDefault("INPUT_FILE", "input_file.txt");
     String outputPrefix = env.getOrDefault("OUTPUT_PREFIX", "results/");
@@ -129,16 +143,18 @@ public final class GcsBatchJob {
     int taskIndex = Integer.parseInt(env.getOrDefault("CLOUD_RUN_TASK_INDEX", "0").trim());
     int taskCount = Integer.parseInt(env.getOrDefault("CLOUD_RUN_TASK_COUNT", "1").trim());
 
-    Storage storage = buildStorageClient(apiEndpoint);
-    runTask(storage, inputBucket, inputFile, outputPrefix, taskIndex, taskCount);
-    return 0;
+    try (Storage storage = buildStorageClient(apiEndpoint)) {
+      runTask(storage, inputBucket, inputFile, outputPrefix, taskIndex, taskCount);
+    } catch (RuntimeException err) {
+      throw err;
+    } catch (Exception err) {
+      System.err.printf("error: failed to close storage client: %s%n", err.getMessage());
+      throw new IllegalStateException("Failed to close storage client", err);
+    }
   }
 
   public static void main(String[] args) {
-    int code = execute(System.getenv());
-    if (code != 0) {
-      System.exit(code);
-    }
+    // Propagating an unchecked exception exits with status 1 without System.exit.
+    execute(System.getenv());
   }
 }
-// [END cloudrun_jobs_parallel_processing_gcs_batch]
