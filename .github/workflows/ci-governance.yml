@@ -1,0 +1,100 @@
+name: CI Governance and Fixtures
+
+on:
+  pull_request:
+    paths:
+      - ".maintenance/**"
+      - ".github/**"
+  push:
+    branches: [main]
+    paths:
+      - ".maintenance/**"
+      - ".github/**"
+
+permissions:
+  contents: read
+
+jobs:
+  validate-manifests-and-fixtures:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.14"
+
+      - uses: hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e # v4.0.1
+        with:
+          terraform_version: "1.17.0"
+
+      - name: Validate use-case manifests and security guardrails
+        run: |
+          python3 - << 'EOF'
+          import json
+          import pathlib
+          import re
+          import sys
+
+          root = pathlib.Path(".")
+          index_path = root / ".maintenance/use_cases/index.json"
+          index = json.loads(index_path.read_text(encoding="utf-8"))
+          assert "schema_version" in index, "index.json missing schema_version"
+          assert isinstance(index.get("scopes"), list), "index.json scopes must be a list"
+
+          total = 0
+          for scope_entry in index["scopes"]:
+              manifest_path = root / scope_entry["manifest"]
+              assert manifest_path.is_file(), f"Missing manifest: {manifest_path}"
+              manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+              use_cases = manifest.get("use_cases", [])
+              assert len(use_cases) == scope_entry["use_case_count"], (
+                  f"Count mismatch in {manifest_path}"
+              )
+              total += len(use_cases)
+              for uc in use_cases:
+                  fixture = uc.get("fixture")
+                  if fixture:
+                      assert (root / fixture).is_file(), f"Missing fixture: {fixture}"
+                  for lang, sample in uc.get("samples", {}).items():
+                      for key in ("path", "test"):
+                          if key in sample:
+                              assert (root / sample[key]).exists(), (
+                                  f"Missing {lang} {key}: {sample[key]}"
+                              )
+          assert total == index["total_use_cases"], (
+              f"total_use_cases ({index['total_use_cases']}) != sum ({total})"
+          )
+
+          # Enforce private, uniform-access GCS buckets in all Terraform fixtures.
+          errors = []
+          for tf in sorted((root / ".maintenance/fixtures").rglob("*.tf")):
+              text = tf.read_text(encoding="utf-8")
+              if re.search(r'resource\s+"google_storage_bucket"\s+', text):
+                  if not re.search(r'uniform_bucket_level_access\s*=\s*true', text):
+                      errors.append(f"{tf}: google_storage_bucket must set uniform_bucket_level_access = true")
+                  if not re.search(r'public_access_prevention\s*=\s*"enforced"', text):
+                      errors.append(f"{tf}: google_storage_bucket must set public_access_prevention = \"enforced\"")
+          if errors:
+              for err in errors:
+                  print(f"ERROR: {err}", file=sys.stderr)
+              sys.exit(1)
+          print(f"Validated {total} use case(s) and all fixture security guardrails.")
+          EOF
+
+      - name: Format-check and validate Terraform fixtures
+        run: |
+          set -euo pipefail
+          found=0
+          while IFS= read -r -d '' main_tf; do
+            dir="$(dirname "$main_tf")"
+            found=1
+            echo "::group::Validating $dir"
+            terraform -chdir="$dir" fmt -check -diff
+            terraform -chdir="$dir" init -backend=false
+            terraform -chdir="$dir" validate
+            echo "::endgroup::"
+          done < <(find .maintenance/fixtures -name "main.tf" -print0 2>/dev/null)
+          if [ "$found" -eq 0 ]; then
+            echo "No Terraform fixtures found under .maintenance/fixtures/ yet."
+          fi

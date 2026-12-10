@@ -1,0 +1,8 @@
+# Code owners file.
+# Prefer GitHub teams over individuals to make it easier to find a suitable owner
+# when someone is OOO or leaves the team.
+
+*               @GoogleCloudPlatform/cloud-samples-reviewers
+/.github/       @GoogleCloudPlatform/cloud-samples-infra
+/.maintenance/  @GoogleCloudPlatform/cloud-samples-infra
+/*              @GoogleCloudPlatform/cloud-samples-infra
