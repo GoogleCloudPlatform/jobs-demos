@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.0",
+  "scope": "checkpointing",
+  "use_case_count": 1,
+  "use_cases": [
+    {
+      "use_case_id": "checkpointing_gcs_checkpoint",
+      "title": "Checkpoint and resume Cloud Run jobs with Cloud Storage",
+      "description": "Persist per-step task progress to a private Cloud Storage bucket, handle SIGTERM gracefully, and resume from the latest saved checkpoint across Cloud Run job retries.",
+      "feature_area": "gcs_checkpoint",
+      "products": [
+        "cloud_run",
+        "storage"
+      ],
+      "doc_url": "https://cloud.google.com/run/docs/tutorials/long-running-gpu-jobs",
+      "devsite_pages": [
+        "run/docs/tutorials/long-running-gpu-jobs.md",
+        "run/docs/jobs-retries.md"
+      ],
+      "fixture": ".maintenance/fixtures/checkpointing/gcs_checkpoint/main.tf",
+      "samples": {
+        "python": {
+          "region_tag": "cloudrun_jobs_checkpointing_gcs_checkpoint",
+          "path": "checkpointing/python/gcs_checkpoint/main.py",
+          "test": "checkpointing/python/gcs_checkpoint/main_test.py"
+        },
+        "go": {
+          "region_tag": "cloudrun_jobs_checkpointing_gcs_checkpoint",
+          "path": "checkpointing/go/gcs_checkpoint/main.go",
+          "test": "checkpointing/go/gcs_checkpoint/main_test.go"
+        },
+        "nodejs": {
+          "region_tag": "cloudrun_jobs_checkpointing_gcs_checkpoint",
+          "path": "checkpointing/nodejs/gcs_checkpoint/index.js",
+          "test": "checkpointing/nodejs/gcs_checkpoint/index.test.js"
+        },
+        "java": {
+          "region_tag": "cloudrun_jobs_checkpointing_gcs_checkpoint",
+          "path": "checkpointing/java/gcs_checkpoint/src/main/java/com/example/run/GcsCheckpointJob.java",
+          "test": "checkpointing/java/gcs_checkpoint/src/test/java/com/example/run/GcsCheckpointJobTest.java"
+        }
+      }
+    }
+  ]
+}
