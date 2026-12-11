@@ -2,4 +2,4 @@
 # For full LLM or vLLM inference on NVIDIA L4 GPUs, add a CUDA-enabled PyTorch
 # wheel layer in the Dockerfile (for example, torch from the PyTorch CUDA index).
 google-cloud-storage==3.9.0
-numpy==2.2.4
+numpy==2.5.5
