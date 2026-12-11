@@ -1,13 +1,13 @@
 {
   "schema_version": "1.0",
   "description": "Use-case-to-samples manifest index for GoogleCloudPlatform/jobs-demos. Each use case is fulfilled by one or more language samples under <scope>/<language>/<feature_area>/.",
-  "total_use_cases": 5,
+  "total_use_cases": 2,
   "scopes": [
     {
       "scope": "job_configuration",
       "type": "single_product",
       "manifest": ".maintenance/use_cases/job_configuration.json",
-      "use_case_count": 5
+      "use_case_count": 2
     }
   ]
 }
