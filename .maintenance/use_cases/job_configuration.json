@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "scope": "job_configuration",
-  "use_case_count": 5,
+  "use_case_count": 8,
   "use_cases": [
     {
       "use_case_id": "job_configuration_create_job_task_config",
@@ -185,6 +185,117 @@
           "region_tag": "cloudrun_v2_jobs_create_job_gcs_volume",
           "path": "job_configuration/java/create_job_gcs_volume/src/main/java/com/example/run/CreateJobGcsVolume.java",
           "test": "job_configuration/java/create_job_gcs_volume/src/test/java/com/example/run/CreateJobGcsVolumeTest.java"
+        }
+      }
+    },
+    {
+      "use_case_id": "job_configuration_create_job_resource_limits",
+      "status": "implemented",
+      "title": "Create a Cloud Run job with CPU and memory limits",
+      "description": "Create a Cloud Run v2 job configuring explicit container CPU and memory resource limits.",
+      "feature_area": "create_job_resource_limits",
+      "products": [
+        "cloud_run"
+      ],
+      "doc_urls": [
+        "https://cloud.google.com/run/docs/configuring/jobs/cpu",
+        "https://cloud.google.com/run/docs/configuring/jobs/memory-limits"
+      ],
+      "fixture": ".maintenance/fixtures/job_configuration/variants/main.tf",
+      "samples": {
+        "python": {
+          "region_tag": "cloudrun_v2_jobs_create_job_resource_limits",
+          "path": "job_configuration/python/create_job_resource_limits/create_job_resource_limits.py",
+          "test": "job_configuration/python/create_job_resource_limits/create_job_resource_limits_test.py"
+        },
+        "go": {
+          "region_tag": "cloudrun_v2_jobs_create_job_resource_limits",
+          "path": "job_configuration/go/create_job_resource_limits/create_job_resource_limits.go",
+          "test": "job_configuration/go/create_job_resource_limits/create_job_resource_limits_test.go"
+        },
+        "nodejs": {
+          "region_tag": "cloudrun_v2_jobs_create_job_resource_limits",
+          "path": "job_configuration/nodejs/create_job_resource_limits/create_job_resource_limits.js",
+          "test": "job_configuration/nodejs/create_job_resource_limits/create_job_resource_limits.test.js"
+        },
+        "java": {
+          "region_tag": "cloudrun_v2_jobs_create_job_resource_limits",
+          "path": "job_configuration/java/create_job_resource_limits/src/main/java/com/example/run/CreateJobResourceLimits.java",
+          "test": "job_configuration/java/create_job_resource_limits/src/test/java/com/example/run/CreateJobResourceLimitsTest.java"
+        }
+      }
+    },
+    {
+      "use_case_id": "job_configuration_create_job_delayed",
+      "status": "implemented",
+      "title": "Create a Cloud Run job with delayed execution",
+      "description": "Create a Cloud Run v2 job with delayed execution enabled (BETA launch stage) for flexible-start batch workloads.",
+      "feature_area": "create_job_delayed",
+      "products": [
+        "cloud_run"
+      ],
+      "doc_urls": [
+        "https://cloud.google.com/run/docs/create-jobs",
+        "https://cloud.google.com/run/docs/execute/jobs"
+      ],
+      "fixture": ".maintenance/fixtures/job_configuration/variants/main.tf",
+      "samples": {
+        "python": {
+          "region_tag": "cloudrun_v2_jobs_create_job_delayed",
+          "path": "job_configuration/python/create_job_delayed/create_job_delayed.py",
+          "test": "job_configuration/python/create_job_delayed/create_job_delayed_test.py"
+        },
+        "go": {
+          "region_tag": "cloudrun_v2_jobs_create_job_delayed",
+          "path": "job_configuration/go/create_job_delayed/create_job_delayed.go",
+          "test": "job_configuration/go/create_job_delayed/create_job_delayed_test.go"
+        },
+        "nodejs": {
+          "region_tag": "cloudrun_v2_jobs_create_job_delayed",
+          "path": "job_configuration/nodejs/create_job_delayed/create_job_delayed.js",
+          "test": "job_configuration/nodejs/create_job_delayed/create_job_delayed.test.js"
+        },
+        "java": {
+          "region_tag": "cloudrun_v2_jobs_create_job_delayed",
+          "path": "job_configuration/java/create_job_delayed/src/main/java/com/example/run/CreateJobDelayed.java",
+          "test": "job_configuration/java/create_job_delayed/src/test/java/com/example/run/CreateJobDelayedTest.java"
+        }
+      }
+    },
+    {
+      "use_case_id": "job_configuration_create_job_env_and_labels",
+      "status": "implemented",
+      "title": "Create a Cloud Run job with environment variables and labels",
+      "description": "Create a Cloud Run v2 job configured with container environment variables and job-level labels.",
+      "feature_area": "create_job_env_and_labels",
+      "products": [
+        "cloud_run"
+      ],
+      "doc_urls": [
+        "https://cloud.google.com/run/docs/configuring/jobs/environment-variables",
+        "https://cloud.google.com/run/docs/configuring/labels"
+      ],
+      "fixture": ".maintenance/fixtures/job_configuration/variants/main.tf",
+      "samples": {
+        "python": {
+          "region_tag": "cloudrun_v2_jobs_create_job_env_and_labels",
+          "path": "job_configuration/python/create_job_env_and_labels/create_job_env_and_labels.py",
+          "test": "job_configuration/python/create_job_env_and_labels/create_job_env_and_labels_test.py"
+        },
+        "go": {
+          "region_tag": "cloudrun_v2_jobs_create_job_env_and_labels",
+          "path": "job_configuration/go/create_job_env_and_labels/create_job_env_and_labels.go",
+          "test": "job_configuration/go/create_job_env_and_labels/create_job_env_and_labels_test.go"
+        },
+        "nodejs": {
+          "region_tag": "cloudrun_v2_jobs_create_job_env_and_labels",
+          "path": "job_configuration/nodejs/create_job_env_and_labels/create_job_env_and_labels.js",
+          "test": "job_configuration/nodejs/create_job_env_and_labels/create_job_env_and_labels.test.js"
+        },
+        "java": {
+          "region_tag": "cloudrun_v2_jobs_create_job_env_and_labels",
+          "path": "job_configuration/java/create_job_env_and_labels/src/main/java/com/example/run/CreateJobEnvAndLabels.java",
+          "test": "job_configuration/java/create_job_env_and_labels/src/test/java/com/example/run/CreateJobEnvAndLabelsTest.java"
         }
       }
     }
