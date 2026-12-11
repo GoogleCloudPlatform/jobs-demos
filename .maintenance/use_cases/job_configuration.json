@@ -1,0 +1,152 @@
+{
+  "schema_version": "1.0",
+  "scope": "job_configuration",
+  "use_case_count": 5,
+  "use_cases": [
+    {
+      "use_case_id": "job_configuration_create_job_task_config",
+      "status": "implemented",
+      "title": "Create a Cloud Run job with task configuration and custom service account",
+      "description": "Create a Cloud Run v2 job configuring task count, parallelism, max retries, task timeout, and a dedicated user-managed service account.",
+      "feature_area": "create_job_task_config",
+      "products": [
+        "cloud_run"
+      ],
+      "doc_urls": [
+        "https://cloud.google.com/run/docs/create-jobs",
+        "https://cloud.google.com/run/docs/jobs-retries",
+        "https://cloud.google.com/run/docs/configuring/jobs/service-identity"
+      ],
+      "fixture": ".maintenance/fixtures/job_configuration/variants/main.tf",
+      "samples": {
+        "python": {
+          "region_tag": "cloudrun_v2_jobs_create_job_task_config",
+          "path": "job_configuration/python/create_job_task_config/create_job_task_config.py",
+          "entrypoint": "job_configuration/python/create_job_task_config/create_job_task_config_main.py",
+          "test": "job_configuration/python/create_job_task_config/create_job_task_config_test.py"
+        },
+        "go": {
+          "region_tag": "cloudrun_v2_jobs_create_job_task_config",
+          "path": "job_configuration/go/create_job_task_config/create_job_task_config.go",
+          "entrypoint": "job_configuration/go/create_job_task_config/entrypoint.go",
+          "test": "job_configuration/go/create_job_task_config/create_job_task_config_test.go"
+        }
+      }
+    },
+    {
+      "use_case_id": "job_configuration_run_job_overrides",
+      "status": "implemented",
+      "title": "Run a Cloud Run job with execution overrides",
+      "description": "Execute an existing Cloud Run v2 job while overriding task count, container arguments, and environment variables for a single execution.",
+      "feature_area": "run_job_overrides",
+      "products": [
+        "cloud_run"
+      ],
+      "doc_urls": [
+        "https://cloud.google.com/run/docs/execute/jobs"
+      ],
+      "fixture": ".maintenance/fixtures/job_configuration/variants/main.tf",
+      "samples": {
+        "python": {
+          "region_tag": "cloudrun_v2_jobs_run_job_overrides",
+          "path": "job_configuration/python/run_job_overrides/run_job_overrides.py",
+          "entrypoint": "job_configuration/python/run_job_overrides/run_job_overrides_main.py",
+          "test": "job_configuration/python/run_job_overrides/run_job_overrides_test.py"
+        },
+        "go": {
+          "region_tag": "cloudrun_v2_jobs_run_job_overrides",
+          "path": "job_configuration/go/run_job_overrides/run_job_overrides.go",
+          "entrypoint": "job_configuration/go/run_job_overrides/entrypoint.go",
+          "test": "job_configuration/go/run_job_overrides/run_job_overrides_test.go"
+        }
+      }
+    },
+    {
+      "use_case_id": "job_configuration_create_job_secrets",
+      "status": "planned",
+      "title": "Create a Cloud Run job with Secret Manager environment variables",
+      "description": "Create a Cloud Run v2 job that injects a Secret Manager secret version into a container environment variable using a dedicated service account.",
+      "feature_area": "create_job_secrets",
+      "products": [
+        "cloud_run",
+        "secret_manager"
+      ],
+      "doc_urls": [
+        "https://cloud.google.com/run/docs/configuring/jobs/secrets"
+      ],
+      "fixture": ".maintenance/fixtures/job_configuration/variants/main.tf",
+      "samples": {
+        "python": {
+          "region_tag": "cloudrun_v2_jobs_create_job_secrets",
+          "path": "job_configuration/python/create_job_secrets/create_job_secrets.py",
+          "entrypoint": "job_configuration/python/create_job_secrets/create_job_secrets_main.py",
+          "test": "job_configuration/python/create_job_secrets/create_job_secrets_test.py"
+        },
+        "go": {
+          "region_tag": "cloudrun_v2_jobs_create_job_secrets",
+          "path": "job_configuration/go/create_job_secrets/create_job_secrets.go",
+          "entrypoint": "job_configuration/go/create_job_secrets/entrypoint.go",
+          "test": "job_configuration/go/create_job_secrets/create_job_secrets_test.go"
+        }
+      }
+    },
+    {
+      "use_case_id": "job_configuration_create_job_sidecar",
+      "status": "planned",
+      "title": "Create a Cloud Run job with a sidecar container",
+      "description": "Create a multi-container Cloud Run v2 job where the primary container depends on a sidecar container.",
+      "feature_area": "create_job_sidecar",
+      "products": [
+        "cloud_run"
+      ],
+      "doc_urls": [
+        "https://cloud.google.com/run/docs/create-jobs",
+        "https://cloud.google.com/run/docs/configuring/jobs/containers"
+      ],
+      "fixture": ".maintenance/fixtures/job_configuration/variants/main.tf",
+      "samples": {
+        "python": {
+          "region_tag": "cloudrun_v2_jobs_create_job_sidecar",
+          "path": "job_configuration/python/create_job_sidecar/create_job_sidecar.py",
+          "entrypoint": "job_configuration/python/create_job_sidecar/create_job_sidecar_main.py",
+          "test": "job_configuration/python/create_job_sidecar/create_job_sidecar_test.py"
+        },
+        "go": {
+          "region_tag": "cloudrun_v2_jobs_create_job_sidecar",
+          "path": "job_configuration/go/create_job_sidecar/create_job_sidecar.go",
+          "entrypoint": "job_configuration/go/create_job_sidecar/entrypoint.go",
+          "test": "job_configuration/go/create_job_sidecar/create_job_sidecar_test.go"
+        }
+      }
+    },
+    {
+      "use_case_id": "job_configuration_create_job_gcs_volume",
+      "status": "planned",
+      "title": "Create a Cloud Run job with a Cloud Storage FUSE volume mount",
+      "description": "Create a Cloud Run v2 job that mounts a private Cloud Storage bucket into the container filesystem using a dedicated service account.",
+      "feature_area": "create_job_gcs_volume",
+      "products": [
+        "cloud_run",
+        "storage"
+      ],
+      "doc_urls": [
+        "https://cloud.google.com/run/docs/configuring/jobs/cloud-storage-volume-mounts"
+      ],
+      "fixture": ".maintenance/fixtures/job_configuration/variants/main.tf",
+      "samples": {
+        "python": {
+          "region_tag": "cloudrun_v2_jobs_create_job_gcs_volume",
+          "path": "job_configuration/python/create_job_gcs_volume/create_job_gcs_volume.py",
+          "entrypoint": "job_configuration/python/create_job_gcs_volume/create_job_gcs_volume_main.py",
+          "test": "job_configuration/python/create_job_gcs_volume/create_job_gcs_volume_test.py"
+        },
+        "go": {
+          "region_tag": "cloudrun_v2_jobs_create_job_gcs_volume",
+          "path": "job_configuration/go/create_job_gcs_volume/create_job_gcs_volume.go",
+          "entrypoint": "job_configuration/go/create_job_gcs_volume/entrypoint.go",
+          "test": "job_configuration/go/create_job_gcs_volume/create_job_gcs_volume_test.go"
+        }
+      }
+    }
+  ]
+}
