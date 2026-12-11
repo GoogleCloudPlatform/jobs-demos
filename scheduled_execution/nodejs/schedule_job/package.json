@@ -1,0 +1,19 @@
+{
+  "name": "example",
+  "private": true,
+  "description": "Google Cloud Platform Code Samples",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "schedule_job_main.js",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "start": "node schedule_job_main.js",
+    "test": "node --experimental-test-module-mocks --test"
+  },
+  "dependencies": {
+    "@google-cloud/scheduler": "5.3.0",
+    "@grpc/grpc-js": "1.14.7"
+  }
+}

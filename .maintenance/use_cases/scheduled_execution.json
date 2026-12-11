@@ -1,0 +1,44 @@
+{
+  "schema_version": "1.0",
+  "scope": "scheduled_execution",
+  "use_case_count": 1,
+  "use_cases": [
+    {
+      "use_case_id": "scheduled_execution_schedule_job",
+      "status": "implemented",
+      "title": "Schedule a Cloud Run job with Cloud Scheduler",
+      "description": "Programmatically create a Cloud Scheduler HTTP job that invokes a Cloud Run v2 job on a cron schedule using OAuth token authentication and a dedicated least-privilege invoker service account.",
+      "feature_area": "schedule_job",
+      "products": [
+        "cloud_run",
+        "cloud_scheduler"
+      ],
+      "doc_urls": [
+        "https://cloud.google.com/run/docs/execute/jobs-on-schedule"
+      ],
+      "fixture": ".maintenance/fixtures/scheduled_execution/schedule_job/main.tf",
+      "samples": {
+        "python": {
+          "region_tag": "cloudrun_v2_jobs_schedule_job",
+          "path": "scheduled_execution/python/schedule_job/schedule_job.py",
+          "test": "scheduled_execution/python/schedule_job/schedule_job_test.py"
+        },
+        "go": {
+          "region_tag": "cloudrun_v2_jobs_schedule_job",
+          "path": "scheduled_execution/go/schedule_job/schedule_job.go",
+          "test": "scheduled_execution/go/schedule_job/schedule_job_test.go"
+        },
+        "nodejs": {
+          "region_tag": "cloudrun_v2_jobs_schedule_job",
+          "path": "scheduled_execution/nodejs/schedule_job/schedule_job.js",
+          "test": "scheduled_execution/nodejs/schedule_job/schedule_job.test.js"
+        },
+        "java": {
+          "region_tag": "cloudrun_v2_jobs_schedule_job",
+          "path": "scheduled_execution/java/schedule_job/src/main/java/com/example/run/ScheduleJob.java",
+          "test": "scheduled_execution/java/schedule_job/src/test/java/com/example/run/ScheduleJobTest.java"
+        }
+      }
+    }
+  ]
+}
