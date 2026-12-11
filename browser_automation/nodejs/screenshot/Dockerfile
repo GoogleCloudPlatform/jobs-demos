@@ -12,11 +12,14 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+# [START cloudrun_jobs_browser_automation_screenshot_dockerfile]
 # A custom Dockerfile is required because Puppeteer depends on headless Chromium
 # and native OS libraries (fonts, shared graphics/audio libraries) that are not
 # bundled by Google Cloud Buildpacks. The official Puppeteer image ships a
 # matching Chromium binary and runs as the non-root `pptruser` account.
 FROM ghcr.io/puppeteer/puppeteer:26.1.0
+
+USER pptruser
 
 WORKDIR /home/pptruser
 RUN mkdir -p app
@@ -33,3 +36,4 @@ RUN npm install --omit=dev
 COPY --chown=pptruser:pptruser index.js ./
 
 CMD ["node", "index.js"]
+# [END cloudrun_jobs_browser_automation_screenshot_dockerfile]
