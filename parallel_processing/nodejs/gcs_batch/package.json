@@ -1,9 +1,9 @@
 {
-  "name": "parallel-processing-gcs-batch",
-  "version": "1.0.0",
+  "name": "example",
   "private": true,
+  "description": "Google Cloud Platform Code Samples",
+  "version": "1.0.0",
   "type": "module",
-  "description": "Cloud Run job worker that shards and processes a Cloud Storage text file.",
   "main": "index.js",
   "engines": {
     "node": ">=22.0.0"
