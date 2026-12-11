@@ -1,0 +1,18 @@
+{
+  "name": "cloudrun-v2-jobs-create-job-sidecar",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "create_job_sidecar_main.js",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "start": "node create_job_sidecar_main.js",
+    "test": "node --experimental-test-module-mocks --test"
+  },
+  "dependencies": {
+    "@google-cloud/run": "4.2.0",
+    "@grpc/grpc-js": "1.14.7"
+  }
+}
