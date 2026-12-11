@@ -18,6 +18,8 @@
 # matching Chromium binary and runs as the non-root `pptruser` account.
 FROM ghcr.io/puppeteer/puppeteer:26.1.0
 
+WORKDIR /home/pptruser
+RUN mkdir -p app
 WORKDIR /home/pptruser/app
 
 # Copy package manifests first to maximize Docker layer cache reuse.
