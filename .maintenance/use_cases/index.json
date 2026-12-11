@@ -1,6 +1,13 @@
 {
   "schema_version": "1.0",
   "description": "Use-case-to-samples manifest index for GoogleCloudPlatform/jobs-demos. Each use case is fulfilled by one or more language samples under <scope>/<language>/<feature_area>/.",
-  "total_use_cases": 0,
-  "scopes": []
+  "total_use_cases": 1,
+  "scopes": [
+    {
+      "scope": "parallel_processing",
+      "type": "multi_product",
+      "manifest": ".maintenance/use_cases/parallel_processing.json",
+      "use_case_count": 1
+    }
+  ]
 }

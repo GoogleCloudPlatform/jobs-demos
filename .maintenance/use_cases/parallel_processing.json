@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.0",
+  "scope": "parallel_processing",
+  "use_case_count": 1,
+  "use_cases": [
+    {
+      "use_case_id": "parallel_processing_gcs_batch",
+      "title": "Process a Cloud Storage file in parallel with Cloud Run jobs",
+      "description": "Shard lines of a private Cloud Storage object across Cloud Run job tasks using CLOUD_RUN_TASK_INDEX and CLOUD_RUN_TASK_COUNT, with optional custom STORAGE_API_ENDPOINT support.",
+      "feature_area": "gcs_batch",
+      "products": [
+        "cloud_run",
+        "storage"
+      ],
+      "doc_url": "https://cloud.google.com/workflows/docs/tutorials/execute-cloud-run-jobs",
+      "fixture": ".maintenance/fixtures/parallel_processing/gcs_batch/main.tf",
+      "samples": {
+        "python": {
+          "region_tag": "cloudrun_jobs_parallel_processing_gcs_batch",
+          "path": "parallel_processing/python/gcs_batch/main.py",
+          "test": "parallel_processing/python/gcs_batch/main_test.py"
+        },
+        "go": {
+          "region_tag": "cloudrun_jobs_parallel_processing_gcs_batch",
+          "path": "parallel_processing/go/gcs_batch/main.go",
+          "test": "parallel_processing/go/gcs_batch/main_test.go"
+        },
+        "nodejs": {
+          "region_tag": "cloudrun_jobs_parallel_processing_gcs_batch",
+          "path": "parallel_processing/nodejs/gcs_batch/index.js",
+          "test": "parallel_processing/nodejs/gcs_batch/index.test.js"
+        },
+        "java": {
+          "region_tag": "cloudrun_jobs_parallel_processing_gcs_batch",
+          "path": "parallel_processing/java/gcs_batch/src/main/java/com/example/run/GcsBatchJob.java",
+          "test": "parallel_processing/java/gcs_batch/src/test/java/com/example/run/GcsBatchJobTest.java"
+        }
+      }
+    }
+  ]
+}
