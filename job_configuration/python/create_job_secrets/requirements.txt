@@ -1,0 +1,2 @@
+google-api-core==2.46.1
+google-cloud-run==0.16.3
