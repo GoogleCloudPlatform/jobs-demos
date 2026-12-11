@@ -1,0 +1,81 @@
+{
+  "schema_version": "1.0",
+  "scope": "job_configuration",
+  "use_case_count": 2,
+  "use_cases": [
+    {
+      "use_case_id": "job_configuration_create_job_task_config",
+      "status": "implemented",
+      "title": "Create a Cloud Run job with task configuration and custom service account",
+      "description": "Create a Cloud Run v2 job configuring task count, parallelism, max retries, task timeout, and a dedicated user-managed service account.",
+      "feature_area": "create_job_task_config",
+      "products": [
+        "cloud_run"
+      ],
+      "doc_urls": [
+        "https://cloud.google.com/run/docs/create-jobs",
+        "https://cloud.google.com/run/docs/jobs-retries",
+        "https://cloud.google.com/run/docs/configuring/jobs/service-identity"
+      ],
+      "fixture": ".maintenance/fixtures/job_configuration/variants/main.tf",
+      "samples": {
+        "python": {
+          "region_tag": "cloudrun_v2_jobs_create_job_task_config",
+          "path": "job_configuration/python/create_job_task_config/create_job_task_config.py",
+          "test": "job_configuration/python/create_job_task_config/create_job_task_config_test.py"
+        },
+        "go": {
+          "region_tag": "cloudrun_v2_jobs_create_job_task_config",
+          "path": "job_configuration/go/create_job_task_config/create_job_task_config.go",
+          "test": "job_configuration/go/create_job_task_config/create_job_task_config_test.go"
+        },
+        "nodejs": {
+          "region_tag": "cloudrun_v2_jobs_create_job_task_config",
+          "path": "job_configuration/nodejs/create_job_task_config/create_job_task_config.js",
+          "test": "job_configuration/nodejs/create_job_task_config/create_job_task_config.test.js"
+        },
+        "java": {
+          "region_tag": "cloudrun_v2_jobs_create_job_task_config",
+          "path": "job_configuration/java/create_job_task_config/src/main/java/com/example/run/CreateJobTaskConfig.java",
+          "test": "job_configuration/java/create_job_task_config/src/test/java/com/example/run/CreateJobTaskConfigTest.java"
+        }
+      }
+    },
+    {
+      "use_case_id": "job_configuration_run_job_overrides",
+      "status": "implemented",
+      "title": "Run a Cloud Run job with execution overrides",
+      "description": "Execute an existing Cloud Run v2 job while overriding task count, container arguments, and environment variables for a single execution.",
+      "feature_area": "run_job_overrides",
+      "products": [
+        "cloud_run"
+      ],
+      "doc_urls": [
+        "https://cloud.google.com/run/docs/execute/jobs"
+      ],
+      "fixture": ".maintenance/fixtures/job_configuration/variants/main.tf",
+      "samples": {
+        "python": {
+          "region_tag": "cloudrun_v2_jobs_run_job_overrides",
+          "path": "job_configuration/python/run_job_overrides/run_job_overrides.py",
+          "test": "job_configuration/python/run_job_overrides/run_job_overrides_test.py"
+        },
+        "go": {
+          "region_tag": "cloudrun_v2_jobs_run_job_overrides",
+          "path": "job_configuration/go/run_job_overrides/run_job_overrides.go",
+          "test": "job_configuration/go/run_job_overrides/run_job_overrides_test.go"
+        },
+        "nodejs": {
+          "region_tag": "cloudrun_v2_jobs_run_job_overrides",
+          "path": "job_configuration/nodejs/run_job_overrides/run_job_overrides.js",
+          "test": "job_configuration/nodejs/run_job_overrides/run_job_overrides.test.js"
+        },
+        "java": {
+          "region_tag": "cloudrun_v2_jobs_run_job_overrides",
+          "path": "job_configuration/java/run_job_overrides/src/main/java/com/example/run/RunJobOverrides.java",
+          "test": "job_configuration/java/run_job_overrides/src/test/java/com/example/run/RunJobOverridesTest.java"
+        }
+      }
+    }
+  ]
+}
