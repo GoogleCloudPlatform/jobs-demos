@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0",
+  "scope": "gpu_batch_inference",
+  "use_case_count": 1,
+  "use_cases": [
+    {
+      "use_case_id": "gpu_batch_inference_batch_inference",
+      "title": "Run sharded GPU batch inference with Cloud Run jobs and Cloud Storage",
+      "description": "Read sharded JSONL prompts from a private Cloud Storage bucket across Cloud Run job tasks on NVIDIA L4 GPUs, detect CUDA with a deterministic CPU/NumPy fallback, flush partial results on SIGTERM, and write structured JSONL output back to Cloud Storage.",
+      "feature_area": "batch_inference",
+      "products": [
+        "cloud_run",
+        "storage"
+      ],
+      "doc_url": "https://cloud.google.com/run/docs/configuring/jobs/gpu",
+      "devsite_pages": [
+        "run/docs/configuring/jobs/gpu.md",
+        "run/docs/tutorials/long-running-gpu-jobs.md"
+      ],
+      "fixture": ".maintenance/fixtures/gpu_batch_inference/batch_inference/main.tf",
+      "samples": {
+        "python": {
+          "region_tag": "cloudrun_jobs_gpu_batch_inference",
+          "path": "gpu_batch_inference/python/batch_inference/main.py",
+          "test": "gpu_batch_inference/python/batch_inference/main_test.py"
+        }
+      }
+    }
+  ]
+}
