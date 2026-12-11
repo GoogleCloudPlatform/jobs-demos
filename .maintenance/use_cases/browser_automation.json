@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0",
+  "scope": "browser_automation",
+  "use_case_count": 1,
+  "use_cases": [
+    {
+      "use_case_id": "browser_automation_screenshot",
+      "title": "Capture website screenshots in parallel with Puppeteer and Cloud Run jobs",
+      "description": "Launch headless Chromium with Puppeteer across Cloud Run job tasks using CLOUD_RUN_TASK_INDEX and CLOUD_RUN_TASK_COUNT, validate target URLs, and upload PNG screenshots to a private Cloud Storage bucket with optional custom STORAGE_API_ENDPOINT support.",
+      "feature_area": "screenshot",
+      "products": [
+        "cloud_run",
+        "storage"
+      ],
+      "doc_url": "https://codelabs.developers.google.com/codelabs/cloud-starting-cloudrun-jobs",
+      "codelabs": [
+        "codelabs/cloud-starting-cloudrun-jobs",
+        "codelabs/Cloudnet-regional-endpoint-global-endpoint"
+      ],
+      "fixture": ".maintenance/fixtures/browser_automation/screenshot/main.tf",
+      "samples": {
+        "nodejs": {
+          "region_tag": "cloudrun_jobs_browser_automation_screenshot",
+          "path": "browser_automation/nodejs/screenshot/index.js",
+          "test": "browser_automation/nodejs/screenshot/index.test.js"
+        }
+      }
+    }
+  ]
+}
