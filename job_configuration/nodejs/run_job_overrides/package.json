@@ -1,7 +1,8 @@
 {
-  "name": "cloudrun-v2-jobs-run-job-overrides",
-  "version": "1.0.0",
+  "name": "example",
   "private": true,
+  "description": "Google Cloud Platform Code Samples",
+  "version": "1.0.0",
   "type": "module",
   "main": "run_job_overrides_main.js",
   "engines": {
