@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0",
+  "scope": "workflows_orchestration",
+  "use_case_count": 1,
+  "use_cases": [
+    {
+      "use_case_id": "workflows_orchestration_run_job_with_overrides",
+      "status": "implemented",
+      "title": "Run a Cloud Run job with runtime overrides from Workflows",
+      "description": "Execute a Cloud Run v2 job from Cloud Workflows using the v2 connector with dynamic task count, container arguments, and environment variable overrides.",
+      "feature_area": "run_job_with_overrides",
+      "products": [
+        "cloud_run",
+        "workflows"
+      ],
+      "doc_urls": [
+        "https://cloud.google.com/run/docs/execute/jobs-on-schedule",
+        "https://cloud.google.com/workflows/docs/tutorials/execute-cloud-run-jobs"
+      ],
+      "fixture": ".maintenance/fixtures/workflows_orchestration/run_job_with_overrides/main.tf",
+      "samples": {
+        "workflows": {
+          "region_tag": "cloudrun_workflows_run_job_with_overrides",
+          "path": "workflows_orchestration/workflows/run_job_with_overrides/workflow.yaml",
+          "readme": "workflows_orchestration/workflows/run_job_with_overrides/README.md"
+        }
+      }
+    }
+  ]
+}
