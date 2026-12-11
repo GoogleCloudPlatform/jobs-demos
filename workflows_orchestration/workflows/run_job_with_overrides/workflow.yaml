@@ -1,0 +1,50 @@
+# Copyright 2026 Google LLC
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#      http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+# [START cloudrun_workflows_run_job_with_overrides]
+main:
+  params: [args]
+  steps:
+    - init:
+        assign:
+          - project_id: ${sys.get_env("GOOGLE_CLOUD_PROJECT_ID")}
+          - job_name: ${args.job_name}
+          - location: ${default(map.get(args, "location"), sys.get_env("GOOGLE_CLOUD_LOCATION"))}
+          - task_count: ${default(map.get(args, "task_count"), 1)}
+          - container_args: ${default(map.get(args, "container_args"), [])}
+          - batch_id: ${default(map.get(args, "batch_id"), "default")}
+    - run_job:
+        # The Cloud Run v2 connector polls the long-running execution operation
+        # until completion and returns the completed Operation object.
+        call: googleapis.run.v2.projects.locations.jobs.run
+        args:
+          name: ${"projects/" + project_id + "/locations/" + location + "/jobs/" + job_name}
+          body:
+            overrides:
+              taskCount: ${task_count}
+              containerOverrides:
+                - args: ${container_args}
+                  env:
+                    - name: "BATCH_ID"
+                      value: ${batch_id}
+        result: job_execution
+    - extract_execution:
+        assign:
+          - execution: ${default(map.get(job_execution, "response"), job_execution)}
+    - return_summary:
+        return:
+          execution_name: ${default(map.get(execution, "name"), "")}
+          succeeded_count: ${default(map.get(execution, "succeededCount"), 0)}
+          failed_count: ${default(map.get(execution, "failedCount"), 0)}
+# [END cloudrun_workflows_run_job_with_overrides]
