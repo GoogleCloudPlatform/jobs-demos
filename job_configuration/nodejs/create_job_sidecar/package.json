@@ -1,7 +1,8 @@
 {
-  "name": "cloudrun-v2-jobs-create-job-sidecar",
-  "version": "1.0.0",
+  "name": "example",
   "private": true,
+  "description": "Google Cloud Platform Code Samples",
+  "version": "1.0.0",
   "type": "module",
   "main": "create_job_sidecar_main.js",
   "engines": {
