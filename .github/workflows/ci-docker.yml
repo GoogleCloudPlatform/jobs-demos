@@ -1,0 +1,39 @@
+name: CI Docker
+
+on:
+  pull_request:
+    paths:
+      - "*/*/*/Dockerfile"
+      - ".github/workflows/ci-docker.yml"
+  push:
+    branches: [main]
+    paths:
+      - "*/*/*/Dockerfile"
+      - ".github/workflows/ci-docker.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  lint-and-build-docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Lint and build sample Dockerfiles
+        run: |
+          set -euo pipefail
+          found=0
+          while IFS= read -r -d '' df; do
+            dir="$(dirname "$df")"
+            found=1
+            echo "::group::Linting $df with hadolint"
+            docker run --rm -i ghcr.io/hadolint/hadolint:v2.14.0-alpine < "$df"
+            echo "::endgroup::"
+            echo "::group::Building $df"
+            docker build --pull -f "$df" "$dir"
+            echo "::endgroup::"
+          done < <(find . -path "./*/*/*/Dockerfile" -not -path "./.git/*" -print0)
+          if [ "$found" -eq 0 ]; then
+            echo "No sample Dockerfiles found under <scope>/<language>/<feature_area>/ yet."
+          fi
