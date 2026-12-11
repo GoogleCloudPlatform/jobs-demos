@@ -25,7 +25,6 @@ import sys
 
 from google.api_core import exceptions
 from google.api_core.client_options import ClientOptions
-
 from google.cloud import storage
 
 
@@ -93,14 +92,14 @@ def run_task(
     except exceptions.NotFound as err:
         print(
             f"error: object '{input_file}' not found in bucket '{input_bucket}': "
-            f"{err.message}",
+            f"{err}",
             file=sys.stderr,
         )
         raise
     except exceptions.GoogleAPICallError as err:
         print(
             f"error: failed to process 'gs://{input_bucket}/{input_file}': "
-            f"{err.message}",
+            f"{err}",
             file=sys.stderr,
         )
         raise
@@ -128,10 +127,4 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    try:
-        main()
-    except ValueError as err:
-        print(f"error: {err}", file=sys.stderr)
-        raise SystemExit(1) from err
-    except exceptions.GoogleAPICallError as err:
-        raise SystemExit(1) from err
+    main()
