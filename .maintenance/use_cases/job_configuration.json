@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "scope": "job_configuration",
-  "use_case_count": 5,
+  "use_case_count": 2,
   "use_cases": [
     {
       "use_case_id": "job_configuration_create_job_task_config",
@@ -22,14 +22,22 @@
         "python": {
           "region_tag": "cloudrun_v2_jobs_create_job_task_config",
           "path": "job_configuration/python/create_job_task_config/create_job_task_config.py",
-          "entrypoint": "job_configuration/python/create_job_task_config/create_job_task_config_main.py",
           "test": "job_configuration/python/create_job_task_config/create_job_task_config_test.py"
         },
         "go": {
           "region_tag": "cloudrun_v2_jobs_create_job_task_config",
           "path": "job_configuration/go/create_job_task_config/create_job_task_config.go",
-          "entrypoint": "job_configuration/go/create_job_task_config/entrypoint.go",
           "test": "job_configuration/go/create_job_task_config/create_job_task_config_test.go"
+        },
+        "nodejs": {
+          "region_tag": "cloudrun_v2_jobs_create_job_task_config",
+          "path": "job_configuration/nodejs/create_job_task_config/create_job_task_config.js",
+          "test": "job_configuration/nodejs/create_job_task_config/create_job_task_config.test.js"
+        },
+        "java": {
+          "region_tag": "cloudrun_v2_jobs_create_job_task_config",
+          "path": "job_configuration/java/create_job_task_config/src/main/java/com/example/run/CreateJobTaskConfig.java",
+          "test": "job_configuration/java/create_job_task_config/src/test/java/com/example/run/CreateJobTaskConfigTest.java"
         }
       }
     },
@@ -50,14 +58,22 @@
         "python": {
           "region_tag": "cloudrun_v2_jobs_run_job_overrides",
           "path": "job_configuration/python/run_job_overrides/run_job_overrides.py",
-          "entrypoint": "job_configuration/python/run_job_overrides/run_job_overrides_main.py",
           "test": "job_configuration/python/run_job_overrides/run_job_overrides_test.py"
         },
         "go": {
           "region_tag": "cloudrun_v2_jobs_run_job_overrides",
           "path": "job_configuration/go/run_job_overrides/run_job_overrides.go",
-          "entrypoint": "job_configuration/go/run_job_overrides/entrypoint.go",
           "test": "job_configuration/go/run_job_overrides/run_job_overrides_test.go"
+        },
+        "nodejs": {
+          "region_tag": "cloudrun_v2_jobs_run_job_overrides",
+          "path": "job_configuration/nodejs/run_job_overrides/run_job_overrides.js",
+          "test": "job_configuration/nodejs/run_job_overrides/run_job_overrides.test.js"
+        },
+        "java": {
+          "region_tag": "cloudrun_v2_jobs_run_job_overrides",
+          "path": "job_configuration/java/run_job_overrides/src/main/java/com/example/run/RunJobOverrides.java",
+          "test": "job_configuration/java/run_job_overrides/src/test/java/com/example/run/RunJobOverridesTest.java"
         }
       }
     }
