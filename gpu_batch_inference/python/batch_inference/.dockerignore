@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.venv/
+*_test.py
+.git/
+.gitignore
+.env*
+Dockerfile
+.dockerignore
+README.md
