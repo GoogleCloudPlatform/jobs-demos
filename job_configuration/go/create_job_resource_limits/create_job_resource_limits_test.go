@@ -1,0 +1,83 @@
+// Copyright 2026 Google LLC
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+package main
+
+import (
+	"bytes"
+	"context"
+	"path/filepath"
+	"strings"
+	"testing"
+
+	"cloud.google.com/go/run/apiv2/runpb"
+)
+
+func TestCreateJobResourceLimitsClientInitError(t *testing.T) {
+	t.Setenv("GOOGLE_APPLICATION_CREDENTIALS", filepath.Join(t.TempDir(), "missing-creds.json"))
+
+	var buf bytes.Buffer
+	err := createJobResourceLimits(
+		context.Background(),
+		&buf,
+		"example-project-id",
+		"us-central1",
+		"example-job-id",
+	)
+	if err == nil {
+		t.Fatalf("createJobResourceLimits() error = nil, want non-nil error when credentials file is missing")
+	}
+	if !strings.Contains(err.Error(), "run.NewJobsClient") {
+		t.Errorf("createJobResourceLimits() error = %q, want error containing %q", err.Error(), "run.NewJobsClient")
+	}
+	if got := buf.String(); got != "" {
+		t.Errorf("createJobResourceLimits() output = %q, want empty string on client init failure", got)
+	}
+}
+
+func TestCreateJobResourceLimitsRequestShape(t *testing.T) {
+	req := &runpb.CreateJobRequest{
+		Parent: "projects/example-project-id/locations/us-central1",
+		JobId:  "example-job-id",
+		Job: &runpb.Job{
+			Template: &runpb.ExecutionTemplate{
+				Template: &runpb.TaskTemplate{
+					Containers: []*runpb.Container{
+						{
+							Image: "us-docker.pkg.dev/cloudrun/container/job:latest",
+							Resources: &runpb.ResourceRequirements{
+								Limits: map[string]string{
+									"cpu":    "2",
+									"memory": "1Gi",
+								},
+							},
+						},
+					},
+				},
+			},
+		},
+	}
+
+	containers := req.GetJob().GetTemplate().GetTemplate().GetContainers()
+	if len(containers) != 1 {
+		t.Fatalf("len(Containers) = %d, want 1", len(containers))
+	}
+	limits := containers[0].GetResources().GetLimits()
+	if got := limits["cpu"]; got != "2" {
+		t.Errorf("ResourceRequirements.Limits[cpu] = %q, want %q", got, "2")
+	}
+	if got := limits["memory"]; got != "1Gi" {
+		t.Errorf("ResourceRequirements.Limits[memory] = %q, want %q", got, "1Gi")
+	}
+}
