@@ -1,9 +1,9 @@
 {
-  "name": "browser-automation-screenshot",
-  "version": "1.0.0",
+  "name": "example",
   "private": true,
+  "description": "Google Cloud Platform Code Samples",
+  "version": "1.0.0",
   "type": "module",
-  "description": "Cloud Run job worker that captures website screenshots with Puppeteer and uploads them to a private Cloud Storage bucket.",
   "main": "index.js",
   "engines": {
     "node": ">=22.0.0"
